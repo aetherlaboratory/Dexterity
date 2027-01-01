@@ -54,56 +54,6 @@ font-family: 'VT323', monospace;
   z-index: 3;
 }
 
-.menu-btn{z-index: 9999;}
-.min-vh-85 {
-  min-height: 85vh !important;
-}
-
-.gfield .gfield_checkbox li {
-  display: inline-block;
-  margin: 5px;
-}
-
-.gfield .gchoice {
-  display: inline-block;
-}
-
-.gfield input[type="checkbox"] {
-  display: none !important;
-}
-
-.gfield .gfield_checkbox label {
-  display: block;
-  width: 150px;
-  height: 150px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border: 1px solid #ccc;
-  padding: 10px;
-  border-radius: 14px;
-  cursor: pointer;
-}
-
-.gfield .gfield_checkbox input[type="checkbox"]:checked + label {
-  opacity: 0.5;
-  background-color: #000;
-}
-
-.mw-960 {
-  max-width: 960px;
-}
-
-hr {
-  border-top: 1px solid #55e6c1 !important;
-  box-shadow: 0 0 2px #55e6c1, 0 0 4px #55e6c1, 0 0 1rem #55e6c1,
-    0 0 4rem #55e6c1 !important;
-}
-
-.nav-item:hover > i,
-.nav-item:hover > span {
-  color: aliceblue !important;
-}
 html {
   background-color: #1e272e;
 }
@@ -158,17 +108,9 @@ body {
 
 body {
   background-color: #1e272e !important;
-  font-family: "Share Tech Mono", sans-serif !important;
 }
-h1,
-h2,
-h3,
-h4,
-h5 {
-  font-family: "Audiowide", cursive !important;
-  color: aliceblue !important;
-  font-weight: normal !important;
-}
+
+
 h1 {
   font-size: 2em !important;
 }
@@ -232,118 +174,143 @@ html body .bg-dark {
 .hover-bg-minty:hover{
   background-color: #55e6c1 !important;
 }
-.c-pink {
-  color: pink;
-}
-.c-red {
-  color: red;
-}
-.c-orange {
-  color: orange;
-}
-.c-yellow {
-  color: gold;
-}
-.c-green {
-  color: green;
-}
-.c-blue {
-  color: blue;
-}
-.c-purple {
-  color: purple;
-}
-.c-white {
-  color: white;
-}
-.c-grey {
-  color: gray;
-}
-.c-black {
-  color: black;
-}
-.c-brown {
-  color: brown;
-}
-.c-beige {
-  color: wheat;
-}
-.c-gold {
-  color: goldenrod;
-}
-.c-silver {
-  color: grey;
-}
-.c-pattern {
-  color: red;
+
+.gform_wrapper.gravity-theme .ginput_container_image_choice .gchoice{
+  text-align: center;
+  font-size: 2em;
+  padding:1em;
 }
 
 
-.copyright span {
-  top: 40px;
-  position: relative;
-  font-family: "Orbitron", sans-serif;
-}
-
-/*
-#wpadminbar {
-    top: 0px !important;
-    position: fixed;
-  display: none;
-}
-*/
-
-.centered {
-  margin-left: auto;
-  margin-right: auto;
-  display: block;
-  right: 0px;
-  left: 0px;
+.gform_wrapper.gravity-theme .ginput_container_image_choice .gfield-choice-image {
+    -o-object-fit: contain !important;
+    object-fit: contain !important;
 }
 
 
-a.added_to_cart.wc-forward {
-    margin-left: 1em;
-    font-size: 1.3em;
-    color: white;
-    text-decoration: underline;
+.gfield-image-choice-wrapper-outer span.gfield-image-choice-wrapper-inner input {display: none !important;}
+
+.gform_wrapper.gravity-theme .ginput_container_image_choice .gchoice:where(:has(input:checked))
+    {background-color:rgba(0,0,0,0.40);
+    padding:1em;;
+     border-radius:15px;
+    }
+ 
+    .ginput_container_image_choice label {
+    font-size: .5em !important;
+    font-family: 'Audiowide', cursive !important;
 }
 
+/* ============ GRAVITY FORMS BUTTONS - MATCH THEME ============ */
 
-
-
-.woocommerce-cart-form__cart-item.cart_item:nth-of-type(even) {
-  background-color: #111;
+:root {
+  --gf-green: #1BD8A5;
+  --gf-green-dark: #0EC59A;
+  --gf-green-text: #0B9A7D;
+  --gf-green-glow: rgba(27, 216, 165, 0.65);
 }
 
-
-
-
-.left-card::after{
-  content:"";
-  width:600px;
-  height:5px; 
-  position: absolute;
-  display:block;
-left:0px;
-  background:lime;
+/* --- Base reset for ALL 3 buttons - kills Gravity Forms default --- */
+body .gform_wrapper .gform_page_footer .gform_previous_button,
+body .gform_wrapper .gform_page_footer .gform_next_button,
+body .gform_wrapper .gform_page_footer #gform_submit_button_7,
+body .gform_wrapper .gform_page_footer input[type="button"].gform_button,
+body .gform_wrapper .gform_page_footer input[type="submit"].gform_button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 190px !important;
+  padding: 15px 32px !important;
+  margin: 0 !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.2px !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+  border-radius: 10px !important;
+  border-width: 2px !important;
+  border-style: solid !important;
+  transition: all 0.2s ease !important;
 }
 
-
-
-
-.right-card::after{
-  content:"";
-  width:600px;
-  height:5px; 
-  position: absolute;
-  display:block;
-right:0px;
-  background:lime;
+/* --- Footer layout - keeps Previous left, Next/Submit right --- */
+body .gform_wrapper .gform_page_footer {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  justify-content: space-between !important;
+  align-items: center !important;
 }
 
-.gform_wrapper.gravity-theme .gform_validation_errors{background:none !important;}
+/* --- PREVIOUS = WHITE BUTTON (like "Request Designs") --- */
+body .gform_wrapper .gform_page_footer .gform_previous_button {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: var(--gf-green-text) !important;
+  border-color: var(--gf-green) !important;
+  box-shadow: 0 0 14px rgba(27, 216, 165, 0.25) !important;
+}
 
+body .gform_wrapper .gform_page_footer .gform_previous_button:hover {
+  background: #EFFFFA !important;
+  background-color: #EFFFFA !important;
+  color: var(--gf-green-text) !important;
+  box-shadow: 0 0 20px rgba(27, 216, 165, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
 
+/* --- NEXT + SUBMIT = GREEN GLOW BUTTON (like "View Designs") --- */
+body .gform_wrapper .gform_page_footer .gform_next_button,
+body .gform_wrapper .gform_page_footer #gform_submit_button_7 {
+  background: linear-gradient(135deg, #22E5B1 0%, #0EC59A 100%) !important;
+  background-color: var(--gf-green) !important;
+  color: #FFFFFF !important;
+  border-color: var(--gf-green) !important;
+  box-shadow:
+    0 0 0 1px rgba(27, 216, 165, 0.4),
+    0 0 18px var(--gf-green-glow),
+    0 0 42px rgba(27, 216, 165, 0.35),
+    0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
 
-.about-icon {width:3em; height:3em;}
+body .gform_wrapper .gform_page_footer .gform_next_button:hover,
+body .gform_wrapper .gform_page_footer #gform_submit_button_7:hover {
+  background: linear-gradient(135deg, #2CF0BC 0%, #12D5A6 100%) !important;
+  background-color: #22E5B1 !important;
+  color: #FFFFFF !important;
+  box-shadow:
+    0 0 0 1px rgba(27, 216, 165, 0.6),
+    0 0 26px rgba(27, 216, 165, 0.85),
+    0 0 56px rgba(27, 216, 165, 0.45),
+    0 10px 28px rgba(0, 0, 0, 0.25) !important;
+  transform: translateY(-1px) !important;
+}
+
+body .gform_wrapper .gform_page_footer .gform_previous_button:active,
+body .gform_wrapper .gform_page_footer .gform_next_button:active,
+body .gform_wrapper .gform_page_footer #gform_submit_button_7:active {
+  transform: translateY(0) !important;
+}
+
+body .gform_wrapper .gform_page_footer .gform_previous_button:focus-visible,
+body .gform_wrapper .gform_page_footer .gform_next_button:focus-visible,
+body .gform_wrapper .gform_page_footer #gform_submit_button_7:focus-visible {
+  outline: 2px solid #FFFFFF !important;
+  outline-offset: 3px !important;
+}
+
+/* --- Mobile: stack full width --- */
+@media (max-width: 600px) {
+  body .gform_wrapper .gform_page_footer .gform_previous_button,
+  body .gform_wrapper .gform_page_footer .gform_next_button,
+  body .gform_wrapper .gform_page_footer #gform_submit_button_7 {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}

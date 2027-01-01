@@ -8,6 +8,18 @@
  * @since 1.2
  */
 
+ 
+
+// ENABLE ADMIN MENUS PAGE
+add_action('after_setup_theme', function() {
+    add_theme_support('menus');
+    
+    // Register your hand-coded menu location
+    register_nav_menus(array(
+         'primary' => __('Primary Menu', 'text-domain'),
+        'footer'  => __('Footer Menu', 'text-domain'),
+    ));
+}, 100);
 
  
 require_once get_template_directory() .'/cs-framework/cs-framework.php';
@@ -441,80 +453,7 @@ add_filter( 'menu_order', 'change_media_menu_position' );
 
 
 
-require_once get_template_directory() .'/cart-counter.php';
 
-require_once get_template_directory() .'/widgets.php';
-
-
-
-
-//Create individual attribute pages for colors and sizes
-
-function product_attributes_rewrite_rules() {
-    // Colors
-    $colors = array( 'pink', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'black', 'gray', 'white', 'beige', 'brown', 'gold', 'silver', 'pattern' );
-
-    foreach ( $colors as $color ) {
-        add_rewrite_rule( "^color/{$color}/?$", 'index.php?product_attribute=' . urlencode( $color ), 'top' );
-    }
-
-    // Sizes
-    $sizes = array( 'xsmall', 'small', 'medium', 'large', 'xlarge', 'xxlarge' );
-
-    foreach ( $sizes as $size ) {
-        add_rewrite_rule( "^size/{$size}/?$", 'index.php?product_size=' . urlencode( $size ), 'top' );
-    }
-}
-add_action( 'init', 'product_attributes_rewrite_rules' );
-
-function product_attributes_query_vars( $vars ) {
-    $vars[] = 'product_attribute';
-    $vars[] = 'product_size';
-    return $vars;
-}
-add_filter( 'query_vars', 'product_attributes_query_vars' );
-
-function product_attributes_template( $template ) {
-    global $wp_query;
-
-    if ( $wp_query->get( 'product_attribute' ) ) {
-        $template = locate_template( array( 'page.php', 'page-' . $wp_query->get( 'product_attribute' ) . '.php', 'index.php' ) );
-    }
-
-    if ( $wp_query->get( 'product_size' ) ) {
-        $template = locate_template( array( 'page.php', 'page-' . $wp_query->get( 'product_size' ) . '.php', 'index.php' ) );
-    }
-
-    return $template;
-}
-add_filter( 'template_include', 'product_attributes_template' );
-
-
-
-
-	
-	
-	
-
-//*** CREATES PAGINATION FOR SUBCATEGORY PAGES ***/
-function subcategory_pagination_pre_get_posts($query) {
-    if (!is_admin() && $query->is_main_query() && $query->is_tax('product_cat')) {
-        $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
-        $term_id = get_queried_object_id();
-        
-        $query->set('post_type', 'product');
-        $query->set('posts_per_page', 12);
-        $query->set('paged', $paged);
-        $query->set('tax_query', array(
-            array(
-                'taxonomy' => 'product_cat',
-                'field' => 'term_id',
-                'terms' => $term_id
-            )
-        ));
-    }
-}
-add_action('pre_get_posts', 'subcategory_pagination_pre_get_posts');
 
 add_theme_support( 'post-thumbnails' );
 
@@ -524,3 +463,4 @@ add_theme_support( 'post-thumbnails' );
 
 
 
+require_once get_template_directory() .'/php-snippets.php';
